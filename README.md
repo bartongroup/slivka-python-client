@@ -34,6 +34,14 @@ To install it from the source code, clone the Git repository to your machine and
 python setup.py install
 ```
 
+If you use uv, then
+
+```bash
+uv pip install .
+```
+
+
+
 ---
 
 ## Getting Started
