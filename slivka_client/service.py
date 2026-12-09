@@ -22,7 +22,7 @@ class Service:
         status: str = attr.ib()
         message: str = attr.ib()
         timestamp: datetime = attr.ib(
-            converter=lambda ds: datetime.strptime(ds, "%Y-%m-%dT%H:%M:%S")
+            converter=lambda ds: datetime.fromisoformat(ds)
         )
 
     url: str = attr.ib()

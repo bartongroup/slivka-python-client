@@ -17,11 +17,11 @@ class Job:
     service: str = attr.ib()
     parameters: dict = attr.ib()
     submission_time: datetime = attr.ib(
-        converter=lambda ds: datetime.strptime(ds, "%Y-%m-%dT%H:%M:%S")
+        converter=lambda ds: datetime.fromisoformat(ds)
     )
     _completion_time: datetime = attr.ib(
         converter=attr.converters.optional(
-            lambda ds: datetime.strptime(ds, "%Y-%m-%dT%H:%M:%S")
+            lambda ds: datetime.fromisoformat(ds)
         )
     )
     _status: str = attr.ib()
@@ -55,8 +55,8 @@ class Job:
         response.raise_for_status()
         js = response.json()
         if js['completionTime'] is not None:
-            self._completion_time = datetime.strptime(
-                js['completionTime'], "%Y-%m-%dT%H:%M:%S"
+            self._completion_time = datetime.fromisoformat(
+                js['completionTime']
             )
         self._status = js['status']
         self._poll_timestamp = datetime.now()
