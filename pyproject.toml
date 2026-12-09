@@ -8,4 +8,5 @@ dependencies = [
     "attr>=0.3.2",
     "attrs>=25.4.0",
     "requests>=2.32.5",
+    "click>=7.0"
 ]
