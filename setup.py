@@ -23,24 +23,6 @@ setup(
     long_description_content_type='text/markdown',
     url='https://github.com/bartongroup/slivka-python-client',
     packages=find_packages(),
-    install_requires=[
-        'attrs>=19.3',
-        'click>=7.0',
-        'requests>=2.13.0'
-    ],
-    entry_points={
-        'console_scripts': [
-            'slivka-cli = slivka_client.__main__:main',
-        ],
-    },
-    classifiers=[
-        'Development Status :: 4 - Beta',
-        'Intended Audience :: Science/Research',
-        'Topic :: Scientific/Engineering :: Bio-Informatics',
-        'Programming Language :: Python :: 3',
-        'License :: OSI Approved :: Apache Software License',
-        'Operating System :: OS Independent',
-    ],
     python_requires='>=3.6',
     keywords=[
         'slivka',
