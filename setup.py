@@ -1,18 +1,40 @@
-from setuptools import setup
+import os.path
+from setuptools import setup, find_packages
+
+def get_version(path):
+    here = os.path.abspath(os.path.dirname(__file__))
+    with open(os.path.join(here, path)) as fp:
+        for line in fp:
+            if line.startswith('__version__'):
+                delim = '"' if '"' in line else '\''
+                return line.split(delim)[1]
+        else:
+            raise RuntimeError("Unable to find version string.")
 
 setup(
     name='slivka-client',
-    version='1.1',
-    packages=['slivka_client'],
-    install_requires=[
-        'requests>=2.13.0',
-        'urllib3>=1.12',
-        'attrs>=19.0',
-        'click>=7.1.2'
+    version=get_version('slivka_client/__init__.py'),
+    author='Mateusz Warowny',
+    author_email='m.m.z.warowny@dundee.ac.uk',
+    maintainer='Stuart MacGowan',
+    maintainer_email='smacgowan@dundee.ac.uk',
+    description='A Python client for Slivka services',
+    long_description=open('README.md', encoding='utf-8').read(),
+    long_description_content_type='text/markdown',
+    url='https://github.com/bartongroup/slivka-python-client',
+    packages=find_packages(),
+    python_requires='>=3.6',
+    keywords=[
+        'slivka',
+        'client',
+        'bioinformatics',
+        'computational biology',
+        'REST API'
     ],
-    entry_points={
-        'console_scripts': [
-            "slivka-cli = slivka_client.__main__:main"
-        ]
-    }
+    project_urls={
+        'Documentation': 'https://github.com/bartongroup/slivka-python-client#readme',
+        'Source': 'https://github.com/bartongroup/slivka-python-client',
+        'Tracker': 'https://github.com/bartongroup/slivka-python-client/issues',
+        'Organization': 'https://www.compbio.dundee.ac.uk/drsasp.html',
+    },
 )
