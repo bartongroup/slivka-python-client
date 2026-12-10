@@ -4,7 +4,7 @@
 [![PyPI version](https://badge.fury.io/py/slivka-client.svg)](https://badge.fury.io/py/slivka-client)
 [![License](https://img.shields.io/badge/License-Apache%202.0-blue.svg)](LICENSE)
 
-Slivka Python client is a convenience wrapper around the popular [requests](https://requests.readthedocs.io/en/latest/) library. It provides an interface for communicating with the Slivka REST API using Python.
+This repository provides the slivka-client package, which is a convenience wrapper around the popular [requests](https://requests.readthedocs.io/en/latest/) library. Tested against [Slivka 0.8.5b9](https://github.com/bartongroup/slivka/tree/v0.8.5b9), it provides an interface for communicating with the Slivka REST API using Python, and via a command-line tool - slivka-cli.
 
 ## Features
 
@@ -40,19 +40,40 @@ If you use uv, then
 uv pip install .
 ```
 
+---
+
+## Command-Line Interface (CLI)
+
+The `slivka-cli` command-line tool allows for interaction with the Slivka API without writing Python scripts.
+
+To get started:
+
+```bash
+slivka-cli --help
+```
+
+Or
+
+```
+uvx --from slivka-client slivka-cli --help
+```
+
+This will provide you with usage instructions and available commands.
 
 
 ---
 
-## Getting Started
+## Programmatic Usage
 
-After installing the Slivka client, you can begin by importing it and connecting to a Slivka server:
+After installing the Slivka client, you can check everything is working by importing it and connecting to a Slivka server:
 
 ```python
 import slivka_client
 
-# Replace with your actual server URL
-client = slivka_client.SlivkaClient("https://your-slivka-server-url/")
+# Replace with your actual server URL 
+# there's also a public server at https://www.compbio.dundee.ac.uk/slivka/
+
+client = slivka_client.SlivkaClient("https://your-slivka-server-url/") 
 ```
 
 You can verify the connection by checking the server version:
@@ -61,9 +82,6 @@ You can verify the connection by checking the server version:
 print(client.version)
 ```
 
----
-
-## Usage
 
 ### Accessing Services
 
@@ -140,20 +158,6 @@ The `File` object properties include:
 - **path**: Real path and name of the file.
 - **label**: Name describing the file.
 - **media_type**: Media type of the file.
-
----
-
-## Command-Line Interface (CLI)
-
-The `slivka-cli` command-line tool allows for interaction with the Slivka API without writing Python scripts.
-
-To get started:
-
-```bash
-slivka-cli --help
-```
-
-This will provide you with usage instructions and available commands.
 
 ---
 
